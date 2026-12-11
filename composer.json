@@ -1,65 +1,45 @@
 {
     "name": "laravel/laravel",
     "description": "The Laravel Framework.",
-    "keywords": ["framework", "laravel"],
+    "keywords": [
+        "framework",
+        "laravel"
+    ],
     "license": "MIT",
     "type": "project",
     "require": {
-        "php": "^7.3",
-        "brickservers/gsuite": "^1.1",
-        "djunehor/laravel-sms": "^2.0",
-        "doctrine/dbal": "^2.10",
+        "php": "^8.3",
+        "carlos-meneses/laravel-mpdf": "^2.1",
         "emotality/tawk-laravel": "^2.1",
-        "erusev/parsedown": "^1.7",
-        "fico7489/laravel-eloquent-join": "^4.1",
-        "fideloper/proxy": "^4.0",
-        "fruitcake/laravel-cors": "^2.0",
-        "google/apiclient": "^2.4",
-        "google/auth": "^1.9",
-        "kingflamez/laravelrave": "^4.2",
-        "laracasts/flash": "^3.0",
-        "laravel/framework": "6.20.*",
-        "laravel/helpers": "^1.2",
-        "laravel/socialite": "^5.0",
-        "laravel/tinker": "^2.4",
-        "laravelcollective/html": "^6.1",
-        "livewire/livewire": "^1.0",
-        "maatwebsite/excel": "^3.1",
-        "mashape/unirest-php": "^3.0",
-        "niklasravnsborg/laravel-pdf": "^4.0",
-        "optix/media": "^0.5.0",
-        "orangehill/iseed": "^3.0",
-        "oscarafdev/migrations-generator": "^2.0",
-        "php-junior/laravel-video-chat": "^1.1",
-        "pion/laravel-eloquent-position": "^1.0",
-        "realrashid/sweet-alert": "^5.1",
-        "socialiteproviders/google": "^4.0",
-        "spatie/laravel-medialibrary": "^7.19",
-        "stevebauman/location": "^6.0",
-        "tom-lingham/searchy": "^2.0",
-        "tymon/jwt-auth": "^1.0",
-        "unicodeveloper/laravel-paystack": "^1.0",
-        "unisharp/laravel-filemanager": "^2.1",
-        "wallacemyem/laravel-zoom": "^5.0",
-        "zendframework/zend-diactoros": "^2.2"
+        "laracasts/flash": "^3.2",
+        "laravel/framework": "^13.0",
+        "laravel/helpers": "^1.10",
+        "laravel/tinker": "^3.0",
+        "laravel/ui": "^4.6",
+        "maatwebsite/excel": "^3.1.70",
+        "rdx/laravelcollective-html": "^6.10",
+        "realrashid/sweet-alert": "^8.0",
+        "spatie/laravel-medialibrary": "^11.0",
+        "tymon/jwt-auth": "^2.3",
+        "unisharp/laravel-filemanager": "^2.15"
     },
     "require-dev": {
-        "beyondcode/laravel-dump-server": "^1.0",
-        "filp/whoops": "^2.0",
-        "fzaninotto/faker": "^1.4",
-        "mockery/mockery": "^1.0",
-        "nunomaduro/collision": "^3.1",
-        "phpunit/phpunit": "^9.2"
+        "fakerphp/faker": "^1.24",
+        "kitloong/laravel-migrations-generator": "^7.4",
+        "mockery/mockery": "^1.6",
+        "nunomaduro/collision": "^8.6",
+        "orangehill/iseed": "^3.8",
+        "phpunit/phpunit": "^12.0"
     },
     "autoload": {
-        "classmap": [
-            "database/seeds",
-            "database/factories"
-        ],
         "psr-4": {
-            "App\\": "app/"
+            "App\\": "app/",
+            "Database\\Factories\\": "database/factories/",
+            "Database\\Seeders\\": "database/seeders/"
         },
-        "files" : ["app/Helpers/Helpers.php"]
+        "files": [
+            "app/Helpers/Helpers.php"
+        ]
     },
     "autoload-dev": {
         "psr-4": {
@@ -68,8 +48,7 @@
     },
     "extra": {
         "laravel": {
-            "dont-discover": [
-            ]
+            "dont-discover": []
         }
     },
     "scripts": {
@@ -82,6 +61,13 @@
         "post-autoload-dump": [
             "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
             "@php artisan package:discover --ansi"
+        ],
+        "post-update-cmd": [
+            "@php artisan vendor:publish --tag=laravel-assets --ansi --force"
+        ],
+        "test": [
+            "@php artisan config:clear --ansi",
+            "@php artisan test"
         ]
     },
     "config": {
@@ -89,6 +75,6 @@
         "sort-packages": true,
         "optimize-autoloader": true
     },
-    "minimum-stability": "dev",
+    "minimum-stability": "stable",
     "prefer-stable": true
 }

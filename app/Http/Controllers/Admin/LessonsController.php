@@ -12,7 +12,6 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\StoreLessonsRequest;
 use App\Http\Requests\Admin\UpdateLessonsRequest;
 use App\Http\Controllers\Traits\FileUploadTrait;
-use Optix\Media\MediaUploader;
 
 class LessonsController extends Controller
 {
@@ -76,8 +75,10 @@ class LessonsController extends Controller
             + ['position' => Lesson::where('classes_id', $request->classes_id)->max('position') + 1] + ['slug' => $slugb] + ['section_id' => 8]);
 
         foreach ($request->input('downloadable_files_id', []) as $index => $id) {
-            $media = MediaUploader::fromFile($id)->upload();
-            $media->save();
+            $model          = config('media-library.media_model');
+            $file           = $model::find($id);
+            $file->model_id = $lesson->id;
+            $file->save();
         }
         dd($lesson);
 
@@ -120,7 +121,7 @@ class LessonsController extends Controller
         $media = [];
         dd($request->input('downloadable_files_id'));
         foreach ($request->input('downloadable_files_id', []) as $index => $id) {
-            $model          = config('medialibrary.media_model');
+            $model          = config('media-library.media_model');
             $file           = $model::find($id);
             $file->model_id = $lesson->id;
             $file->save();
