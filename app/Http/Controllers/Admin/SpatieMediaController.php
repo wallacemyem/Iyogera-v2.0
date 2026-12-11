@@ -30,7 +30,7 @@ class SpatieMediaController extends Controller
         $addedFiles = [];
         foreach ($files as $file) {
             try {
-                $media        = $model->addMedia($file)->toMediaLibrary($request->input('bucket'));
+                $media        = $model->addMedia($file)->toMediaCollection($request->input('bucket'));
                 $addedFiles[] = $media;
             } catch (\Exception $e) {
                 abort(500, 'Could not upload your file');
