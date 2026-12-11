@@ -28,5 +28,11 @@
         "vue-chat-scroll": "^1.4.0",
         "vue-timeago": "^5.1.2",
         "webrtc-adapter": "^7.6.1"
+    },
+    "overrides": {
+        "tar": "^8.0.0"
+    },
+    "resolutions": {
+        "tar": "^8.0.0"
     }
 }
